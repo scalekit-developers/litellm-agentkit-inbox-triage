@@ -6,7 +6,7 @@ This guide covers the four most common ways to customize this demo for your own 
 
 ## Recipe 1: Add a new connector (e.g. Notion or Linear)
 
-This demo uses Gmail, GitHub, and Slack. Scalekit AgentKit supports additional connectors — adding one involves three steps.
+This demo uses Gmail, GitHub, and Slack. Scalekit supports additional connectors — adding one involves three steps.
 
 ### Step 1: Enable the connector in Scalekit
 

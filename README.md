@@ -1,4 +1,4 @@
-# Inbox Triage Agent — LiteLLM + Scalekit AgentKit
+# Inbox Triage Agent — LiteLLM + Scalekit
 
 An end-to-end sample that triages a Gmail inbox, routes each thread to a GitHub repository, and **waits for human approval** before filing an issue and sending a reply. It is aimed at **evaluators** who want a **runnable** path across **AgentKit** (OAuth + tool execution) and an **OpenAI-compatible LiteLLM gateway** (set `LITELLM_BASE_URL` from your Scalekit project’s **LLM Gateway** in the dashboard).
 
@@ -21,7 +21,7 @@ You want to **run the happy path locally** (Gmail → dashboard proposal → app
 
 | Layer | What it does here |
 |---|---|
-| **Scalekit AgentKit** | OAuth and tool calls for Gmail, GitHub, and Slack under one **opaque user identifier**—your code does not manage refresh tokens or per-provider OAuth apps. |
+| **Scalekit** | OAuth and tool calls for Gmail, GitHub, and Slack under one **opaque user identifier**—your code does not manage refresh tokens or per-provider OAuth apps. |
 | **LiteLLM** (your `LITELLM_BASE_URL`) | Each pipeline stage calls the gateway with a **stage-specific model** from `routing.yaml`—cheap/fast for classification and research, heavier models for drafting—without embedding upstream provider keys in this app. |
 
 The process is **polling-based**: on an interval, the app pulls new Gmail threads, runs LLM stages + deterministic routing, stores a **pending proposal** in SQLite, posts to Slack, and serves a **localhost** dashboard for approve/reject.
