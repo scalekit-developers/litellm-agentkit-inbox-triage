@@ -1,5 +1,4 @@
-import { ScalekitClient } from '@scalekit-sdk/node';
-import { ConnectorStatus } from '@scalekit-sdk/node/lib/pkg/grpc/scalekit/v1/connected_accounts/connected_accounts_pb.js';
+import { ScalekitClient, ConnectorStatus } from '@scalekit-sdk/node';
 import * as readline from 'readline';
 import type { ConnectorNames } from '../config.js';
 import { log } from '../lib/log.js';
