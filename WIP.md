@@ -8,7 +8,7 @@
 
 ## What this is
 
-An **educational TypeScript demo** showing how Scalekit AgentKit (delegated cross-tool access across Gmail, GitHub, and Slack) and LiteLLM (per-stage model routing) compose into a real agentic workflow.
+An **educational TypeScript demo** showing how Scalekit (delegated cross-tool access across Gmail, GitHub, and Slack) and LiteLLM (per-stage model routing) compose into a real agentic workflow.
 
 **Use case — Inbox → GitHub-issue dispatcher:**  
 A Gmail inbox of inbound bug/feature reports is triaged by an agent that:

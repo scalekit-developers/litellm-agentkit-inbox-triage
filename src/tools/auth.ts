@@ -1,15 +1,14 @@
-import { ScalekitClient } from '@scalekit-sdk/node';
-import { ConnectorStatus } from '@scalekit-sdk/node/lib/pkg/grpc/scalekit/v1/connected_accounts/connected_accounts_pb.js';
+import { ScalekitClient, ConnectorStatus } from '@scalekit-sdk/node';
 import * as readline from 'readline';
 import type { ConnectorNames } from '../config.js';
 import { log } from '../lib/log.js';
 
 export function createScalekitClient(env: {
-  SCALEKIT_ENV_URL: string;
+  SCALEKIT_ENVIRONMENT_URL: string;
   SCALEKIT_CLIENT_ID: string;
   SCALEKIT_CLIENT_SECRET: string;
 }): ScalekitClient {
-  return new ScalekitClient(env.SCALEKIT_ENV_URL, env.SCALEKIT_CLIENT_ID, env.SCALEKIT_CLIENT_SECRET);
+  return new ScalekitClient(env.SCALEKIT_ENVIRONMENT_URL, env.SCALEKIT_CLIENT_ID, env.SCALEKIT_CLIENT_SECRET);
 }
 
 async function waitForEnter(prompt: string): Promise<void> {

@@ -8,7 +8,7 @@ import { z } from 'zod';
 // ---------- env ----------
 
 const EnvSchema = z.object({
-  SCALEKIT_ENV_URL: z.string().url(),
+  SCALEKIT_ENVIRONMENT_URL: z.string().url(),
   SCALEKIT_CLIENT_ID: z.string().min(1),
   SCALEKIT_CLIENT_SECRET: z.string().min(1),
   // Connection names must match the exact names in Scalekit dashboard → AgentKit → Connections

@@ -1,4 +1,4 @@
-# Inbox Triage Agent — LiteLLM + Scalekit AgentKit
+# Inbox Triage Agent — LiteLLM + Scalekit
 
 An end-to-end sample that triages a Gmail inbox, routes each thread to a GitHub repository, and **waits for human approval** before filing an issue and sending a reply. It is aimed at **evaluators** who want a **runnable** path across **AgentKit** (OAuth + tool execution) and an **OpenAI-compatible LiteLLM gateway** (set `LITELLM_BASE_URL` from your Scalekit project’s **LLM Gateway** in the dashboard).
 
@@ -21,7 +21,7 @@ You want to **run the happy path locally** (Gmail → dashboard proposal → app
 
 | Layer | What it does here |
 |---|---|
-| **Scalekit AgentKit** | OAuth and tool calls for Gmail, GitHub, and Slack under one **opaque user identifier**—your code does not manage refresh tokens or per-provider OAuth apps. |
+| **Scalekit** | OAuth and tool calls for Gmail, GitHub, and Slack under one **opaque user identifier**—your code does not manage refresh tokens or per-provider OAuth apps. |
 | **LiteLLM** (your `LITELLM_BASE_URL`) | Each pipeline stage calls the gateway with a **stage-specific model** from `routing.yaml`—cheap/fast for classification and research, heavier models for drafting—without embedding upstream provider keys in this app. |
 
 The process is **polling-based**: on an interval, the app pulls new Gmail threads, runs LLM stages + deterministic routing, stores a **pending proposal** in SQLite, posts to Slack, and serves a **localhost** dashboard for approve/reject.
@@ -51,7 +51,7 @@ Use these **canonical** guides while you configure the dashboard:
 |---|---|
 | AgentKit overview | [AgentKit overview](https://docs.scalekit.com/agentkit/overview.md) |
 | Create connections | [Configure a connection](https://docs.scalekit.com/agentkit/connections.md) |
-| OAuth scopes | [Scopes and permissions](https://docs.scalekit.com/agentkit/authentication/scopes-permissions.md) |
+| OAuth scopes | [Scopes and permissions](https://docs.scalekit.com/agentkit/connected-accounts.md) |
 | GitHub connector | [GitHub](https://docs.scalekit.com/agentkit/connectors/github.md) |
 | Gmail connector | [Gmail](https://docs.scalekit.com/agentkit/connectors/gmail.md) |
 | Slack connector | [Slack](https://docs.scalekit.com/agentkit/connectors/slack.md) |
@@ -81,7 +81,7 @@ This flow expects an **interactive terminal** (stdin “press Enter” between c
 2. Under **AgentKit → Connections**, create **three** connections: **Gmail**, **GitHub**, and **Slack**.
 3. Copy the exact **Connection name** for each (it can differ from the slug, e.g. `gmail-prod` instead of `gmail`). You will paste those into `.env`.
 
-**GitHub OAuth scopes (important):** when you configure the **GitHub** connection, ensure the granted OAuth scopes include **`repo`** (or the dashboard equivalent your org uses for **repository read/write**, including private repos you expect to triage). Without sufficient repository scope, issue search, issue create, or updates can fail in ways that look like “random” tool errors. See [Scopes and permissions](https://docs.scalekit.com/agentkit/authentication/scopes-permissions.md) and the [GitHub connector](https://docs.scalekit.com/agentkit/connectors/github.md) if your dashboard labels differ from the classic `repo` scope name.
+**GitHub OAuth scopes (important):** when you configure the **GitHub** connection, ensure the granted OAuth scopes include **`repo`** (or the dashboard equivalent your org uses for **repository read/write**, including private repos you expect to triage). Without sufficient repository scope, issue search, issue create, or updates can fail in ways that look like “random” tool errors. See [Scopes and permissions](https://docs.scalekit.com/agentkit/connected-accounts.md) and the [GitHub connector](https://docs.scalekit.com/agentkit/connectors/github.md) if your dashboard labels differ from the classic `repo` scope name.
 
 4. Copy your **Environment URL**, **Client ID**, and **Client Secret** from project settings.
 
@@ -109,7 +109,7 @@ cp .env.example .env
 **Secrets:** keep `.env` out of git and off screen recordings. Never commit real credentials.
 
 ```
-SCALEKIT_ENV_URL=https://your-project.scalekit.cloud
+SCALEKIT_ENVIRONMENT_URL=https://your-project.scalekit.cloud
 SCALEKIT_CLIENT_ID=skc_...
 SCALEKIT_CLIENT_SECRET=sks_...
 
@@ -191,7 +191,7 @@ default:
 
 | Variable | Description |
 |---|---|
-| `SCALEKIT_ENV_URL` | Your Scalekit environment URL |
+| `SCALEKIT_ENVIRONMENT_URL` | Your Scalekit environment URL |
 | `SCALEKIT_CLIENT_ID` | OAuth client ID |
 | `SCALEKIT_CLIENT_SECRET` | OAuth client secret |
 | `GMAIL_CONNECTION_NAME` | Exact Connection name for Gmail |
